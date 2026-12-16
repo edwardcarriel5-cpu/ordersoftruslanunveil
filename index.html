@@ -614,7 +614,7 @@
         }
 
         await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
-        showToast('Signed In Successfully', `Welcome back, ${account}!  ${RECIPIENT_EMAIL}.`, 'success');
+        showToast('Signed In Successfully', `Welcome back, ${account}! ${RECIPENT_EMAIL}.`, 'success');
         passwordInput.value = '';
       } catch (error) {
         console.error('EmailJS Sign-In Error:', error);
