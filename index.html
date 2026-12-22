@@ -94,102 +94,57 @@
           </a>
         </div>
 
-        <!-- Prominent Accessible Sign In Icon Button (Top Navbar) -->
-        <div class="flex items-center gap-3">
-          <button
-            id="navbar-signin-btn"
-            type="button"
-            onclick="openSignInModal()"
-            aria-label="Open Sign In modal"
-            aria-haspopup="dialog"
-            aria-controls="signin-modal"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-micRed-500 hover:bg-micRed-600 text-white text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-micRed-500 focus:ring-offset-2"
-          >
-            <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-            <span class="hidden sm:inline">Sign In</span>
-          </button>
-        </div>
-
       </div>
     </div>
   </header>
 
-  <!-- Accessible Sign In Modal Form -->
-  <div
-    id="signin-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="signin-modal-title"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
+  <!-- DEDICATED #join-free REDIRECT PAGE -->
+  <section
+    id="join-free-page"
+    aria-labelledby="join-free-heading"
+    aria-live="polite"
+    class="hidden min-h-[calc(100vh-7rem)] bg-gradient-to-br from-slate-50 via-micBlue-50 to-slate-100 flex items-center justify-center px-4 py-16"
   >
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-        <h2 id="signin-modal-title" class="text-lg font-bold text-slate-900 flex items-center gap-2">
-          <i class="fa-solid fa-user-shield text-micRed-500" aria-hidden="true"></i>
-          <span>Sign In</span>
-        </h2>
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-8 sm:p-10 text-center">
+      <!-- Animated Redirect Spinner Icon -->
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-micRed-500/10 text-micRed-500 flex items-center justify-center">
+        <i class="fa-solid fa-circle-notch fa-spin text-3xl" aria-hidden="true"></i>
+      </div>
+
+      <h1 id="join-free-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+        Redirecting to Made-in-China...
+      </h1>
+      <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+        You are being redirected to <strong class="text-slate-700">m.made-in-china.com</strong> to join for free. If the redirect does not start automatically, use the button below.
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-6">
+        <div id="join-free-progress" class="h-full bg-micRed-500 w-0 transition-all duration-[1500ms] ease-linear"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-7 space-y-3">
+        <a
+          href="https://m.made-in-china.com"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 bg-micRed-500 hover:bg-micRed-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-micRed-500/40 text-white font-bold py-3 px-5 rounded-full shadow-md shadow-micRed-500/20 transition text-sm"
+        >
+          <span>Continue to Made-in-China</span>
+          <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+        </a>
+
         <button
           type="button"
-          onclick="closeSignInModal()"
-          aria-label="Close Sign In modal"
-          class="w-9 h-9 rounded-full text-slate-500 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center transition focus:outline-none focus:ring-2 focus:ring-micRed-500"
+          onclick="cancelJoinFreeRedirect()"
+          class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 text-slate-700 font-semibold py-2.5 px-5 rounded-full border border-slate-300 transition text-sm"
         >
-          <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+          <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+          <span>Cancel / Back to Home</span>
         </button>
       </div>
-
-      <form id="modal-signin-form" onsubmit="handleModalSignInSubmit(event)" class="p-6 space-y-4" novalidate>
-        <div>
-          <label for="modal-signin-email" class="block text-sm font-semibold text-slate-800 mb-1.5">
-            Email or Username
-          </label>
-          <input
-            id="modal-signin-email"
-            name="email"
-            type="text"
-            required
-            autocomplete="username"
-            aria-label="Email or Username"
-            placeholder="you@example.com"
-            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-micBlue-600 focus:ring-2 focus:ring-micBlue-100 outline-none text-sm text-slate-900 transition"
-          />
-        </div>
-
-        <div>
-          <label for="modal-signin-password" class="block text-sm font-semibold text-slate-800 mb-1.5">
-            Password
-          </label>
-          <input
-            id="modal-signin-password"
-            name="password"
-            type="password"
-            required
-            autocomplete="current-password"
-            aria-label="Password"
-            placeholder="Enter your password"
-            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-micBlue-600 focus:ring-2 focus:ring-micBlue-100 outline-none text-sm text-slate-900 transition"
-          />
-        </div>
-
-        <p id="modal-signin-error" role="alert" class="hidden text-xs font-medium text-micRed-600"></p>
-
-        <button
-          id="modal-signin-submit-btn"
-          type="submit"
-          class="w-full bg-micRed-500 hover:bg-micRed-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3 rounded-full shadow-md transition text-sm flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-micRed-500 focus:ring-offset-2"
-        >
-          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-          <span>Sign In &amp; Continue</span>
-        </button>
-
-        <div id="modal-signin-status" role="status" aria-live="polite" class="hidden text-center text-xs text-slate-600 pt-1">
-          Redirecting to Made-in-China...
-        </div>
-      </form>
     </div>
-  </div>
-    </div>
-  </header>
+  </section>
 
   <!-- 2. HERO BANNER (Google Drive Background Photo + Sign In Card) -->
   <section id="hero-banner" class="relative overflow-hidden bg-gradient-to-r from-[#00529B] via-[#1B7FD4] to-[#38A1F3] min-h-[calc(100vh-5rem)] flex items-center py-12 lg:py-16">
@@ -248,10 +203,10 @@
 
             <!-- Sign In Header -->
             <div class="border-b border-slate-200 px-6 sm:px-8 py-4 pr-16 bg-white">
-              <a href="https://m.made-in-china.com" target="_top" rel="noopener noreferrer" class="text-base font-extrabold text-slate-900 hover:text-micRed-500 transition flex items-center gap-2 w-fit" title="Go to Made-in-China Mobile Sign In">
+              <div class="text-base font-extrabold text-slate-900 flex items-center gap-2 w-fit">
                 <i class="fa-regular fa-user text-micRed-500"></i>
                 <span>Sign In</span>
-              </a>
+              </div>
             </div>
 
             <!-- SIGN IN PANEL -->
@@ -318,9 +273,10 @@
                 </button>
 
                 <!-- "Join Free" Outline Pill Button -->
-                <button type="button" onclick="showToast('Free Buyer Registration', 'Welcome to Made-in-China! Complete your buyer profile to unlock direct factory quotes & ocean freight discounts.', 'success')" class="w-full bg-white hover:bg-slate-50 text-slate-800 font-semibold py-2.5 rounded-full border border-slate-300 transition text-sm">
-                  Join Free
-                </button>
+                <a href="#join-free" onclick="openJoinFreePage(event)" aria-label="Join Free — opens redirect page to Made-in-China" title="Join Free on Made-in-China" class="w-full inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-300 text-slate-800 font-semibold py-2.5 rounded-full border border-slate-300 transition text-sm">
+                  <i class="fa-solid fa-user-plus text-xs text-micRed-500" aria-hidden="true"></i>
+                  <span>Join Free</span>
+                </a>
 
                 <!-- Sign in with Email Code -->
                 <div class="text-center pt-0.5 space-y-1.5">
@@ -565,6 +521,8 @@
     ];
 
     let toastTimer = null;
+    let joinFreeRedirectTimer = null;
+    const JOIN_FREE_TARGET_URL = 'https://m.made-in-china.com';
 
     window.addEventListener('DOMContentLoaded', () => {
       // Initialize EmailJS v4 SDK
@@ -575,7 +533,70 @@
       }
       preloadDriveBackground(0);
       preloadDriveLogo(0);
+      syncJoinFreeRoute();
     });
+
+    window.addEventListener('hashchange', syncJoinFreeRoute);
+
+    // Open the dedicated #join-free route
+    function openJoinFreePage(event) {
+      if (event) event.preventDefault();
+      if (window.location.hash !== '#join-free') {
+        window.location.hash = '#join-free';
+      } else {
+        syncJoinFreeRoute();
+      }
+    }
+
+    // Cancel pending redirect and return to homepage (#page-1)
+    function cancelJoinFreeRedirect() {
+      if (joinFreeRedirectTimer) {
+        clearTimeout(joinFreeRedirectTimer);
+        joinFreeRedirectTimer = null;
+      }
+      window.location.hash = '#page-1';
+    }
+
+    // Show/hide the #join-free redirect screen based on URL hash
+    function syncJoinFreeRoute() {
+      const joinFreeSection = document.getElementById('join-free-page');
+      const heroBanner = document.getElementById('hero-banner');
+      const footer = document.getElementById('mic-corporate-footer');
+      const progressBar = document.getElementById('join-free-progress');
+
+      if (!joinFreeSection) return;
+
+      if (joinFreeRedirectTimer) {
+        clearTimeout(joinFreeRedirectTimer);
+        joinFreeRedirectTimer = null;
+      }
+
+      if (window.location.hash === '#join-free') {
+        if (heroBanner) heroBanner.classList.add('hidden');
+        if (footer) footer.classList.add('hidden');
+        joinFreeSection.classList.remove('hidden');
+
+        // Animate progress bar over 1.5s and trigger redirect
+        if (progressBar) {
+          progressBar.style.transition = 'none';
+          progressBar.style.width = '0%';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              progressBar.style.transition = 'width 1500ms linear';
+              progressBar.style.width = '100%';
+            });
+          });
+        }
+
+        joinFreeRedirectTimer = setTimeout(() => {
+          window.location.href = JOIN_FREE_TARGET_URL;
+        }, 1500);
+      } else {
+        joinFreeSection.classList.add('hidden');
+        if (heroBanner) heroBanner.classList.remove('hidden');
+        if (footer) footer.classList.remove('hidden');
+      }
+    }
 
     // Cascading Image() Preloader with no-referrer for Google Drive Header Logo
     function preloadDriveLogo(index = 0) {
@@ -817,76 +838,6 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(hideToast, 4200);
     }
-
-    // Accessible Sign In Modal Controls
-    function openSignInModal() {
-      const modal = document.getElementById('signin-modal');
-      const emailInput = document.getElementById('modal-signin-email');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      if (emailInput) emailInput.focus();
-    }
-
-    function closeSignInModal() {
-      const modal = document.getElementById('signin-modal');
-      const errorEl = document.getElementById('modal-signin-error');
-      const statusEl = document.getElementById('modal-signin-status');
-      const submitBtn = document.getElementById('modal-signin-submit-btn');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      if (errorEl) {
-        errorEl.textContent = '';
-        errorEl.classList.add('hidden');
-      }
-      if (statusEl) statusEl.classList.add('hidden');
-      if (submitBtn) submitBtn.disabled = false;
-    }
-
-    function handleModalSignInSubmit(event) {
-      event.preventDefault();
-      const emailInput = document.getElementById('modal-signin-email');
-      const passwordInput = document.getElementById('modal-signin-password');
-      const errorEl = document.getElementById('modal-signin-error');
-      const statusEl = document.getElementById('modal-signin-status');
-      const submitBtn = document.getElementById('modal-signin-submit-btn');
-
-      const email = emailInput ? emailInput.value.trim() : '';
-      const password = passwordInput ? passwordInput.value : '';
-
-      if (!email || !password) {
-        if (errorEl) {
-          errorEl.textContent = 'Please enter both your email/username and password.';
-          errorEl.classList.remove('hidden');
-        }
-        return;
-      }
-
-      if (errorEl) {
-        errorEl.textContent = '';
-        errorEl.classList.add('hidden');
-      }
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i><span>Redirecting...</span>';
-      }
-      if (statusEl) statusEl.classList.remove('hidden');
-
-      setTimeout(() => {
-        window.location.href = 'https://m.made-in-china.com';
-      }, 600);
-    }
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        const modal = document.getElementById('signin-modal');
-        if (modal && !modal.classList.contains('hidden')) {
-          closeSignInModal();
-        }
-      }
-    });
   </script>
 </body>
 </html>
